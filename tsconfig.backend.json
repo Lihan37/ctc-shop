@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "plugins": [], "incremental": false },
+  "include": ["backend/**/*.ts", "src/lib/validation.ts", "src/generated/**/*.ts"],
+  "exclude": ["node_modules", ".next"]
+}

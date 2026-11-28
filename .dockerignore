@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env
+.env.*
+.local-db
+.npm-cache
+public/uploads
+test-results
+playwright-report
+dist
+assets

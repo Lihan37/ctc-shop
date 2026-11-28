@@ -1,0 +1,12 @@
+node_modules
+.next
+.npm-cache
+.local-db
+src/generated
+public/uploads
+test-results
+playwright-report
+package-lock.json
+dist
+
+.next-e2e

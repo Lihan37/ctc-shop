@@ -1,0 +1,51 @@
+import type { PageContent } from './validation';
+export type CategoryRecord = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+  visible: boolean;
+  featured: boolean;
+  sortOrder: number;
+  seoTitle: string;
+  seoDescription: string;
+  updatedAt: string;
+};
+export type ProductRecord = {
+  id: string;
+  slug: string;
+  name: string;
+  sku: string;
+  description: string;
+  categoryId: string;
+  status: string;
+  featured: boolean;
+  priceMode: string;
+  price: string | null;
+  specifications: Record<string, string>;
+  seoTitle: string;
+  seoDescription: string;
+  images: { id: string; url: string; alt: string; sortOrder: number }[];
+  category: CategoryRecord;
+  updatedAt: string;
+};
+export type GalleryRecord = {
+  id: string;
+  url: string;
+  alt: string;
+  caption: string;
+  category: string;
+  featured: boolean;
+  visible: boolean;
+  sortOrder: number;
+};
+export type PageRecord = {
+  id: string;
+  slug: string;
+  title: string;
+  status: string;
+  updatedAt: string;
+  content: PageContent;
+};
+export type UserRecord = { id: string; name: string; email: string; role: 'ADMIN' | 'EDITOR' };

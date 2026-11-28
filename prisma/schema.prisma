@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+}
+datasource db {
+  provider = "postgresql"
+}
+enum Role {
+  ADMIN
+  EDITOR
+}
+enum Status {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  FOLLOW_UP
+  CLOSED
+}
+model AdminUser {
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  passwordHash String
+  role Role @default(EDITOR)
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  sessions Session[]
+  notes EnquiryNote[]
+}
+model Session {
+  id String @id @default(cuid())
+  tokenHash String @unique
+  userId String
+  user AdminUser @relation(fields:[userId],references:[id],onDelete:Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([expiresAt])
+}
+model Page {
+  id String @id @default(cuid())
+  slug String @unique
+  title String
+  draft Json
+  published Json?
+  status Status @default(DRAFT)
+  updatedAt DateTime @updatedAt
+}
+model Category {
+  id String @id @default(cuid())
+  slug String @unique
+  name String
+  description String @default("")
+  image String @default("")
+  visible Boolean @default(false)
+  featured Boolean @default(false)
+  sortOrder Int @default(0)
+  seoTitle String @default("")
+  seoDescription String @default("")
+  products Product[]
+  updatedAt DateTime @updatedAt
+}
+model Product {
+  id String @id @default(cuid())
+  slug String @unique
+  name String
+  sku String @default("")
+  description String
+  categoryId String
+  category Category @relation(fields:[categoryId],references:[id],onDelete:Restrict)
+  status Status @default(DRAFT)
+  featured Boolean @default(false)
+  priceMode String @default("ENQUIRY")
+  price Decimal? @db.Decimal(12,2)
+  specifications Json @default("{}")
+  seoTitle String @default("")
+  seoDescription String @default("")
+  images ProductImage[]
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  @@index([status,categoryId])
+}
+model ProductImage {
+  id String @id @default(cuid())
+  productId String
+  product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+  url String
+  alt String
+  sortOrder Int @default(0)
+}
+model MediaAsset {
+  id String @id @default(cuid())
+  url String @unique
+  key String @unique
+  alt String
+  tags String @default("")
+  mime String
+  bytes Int
+  width Int
+  height Int
+  provider String
+  createdAt DateTime @default(now())
+}
+model GalleryItem {
+  id String @id @default(cuid())
+  url String
+  alt String
+  caption String @default("")
+  category String @default("Collections")
+  visible Boolean @default(false)
+  featured Boolean @default(false)
+  sortOrder Int @default(0)
+}
+model Enquiry {
+  id String @id @default(cuid())
+  name String
+  company String
+  phone String
+  email String @default("")
+  interest String
+  quantity String @default("")
+  message String
+  status EnquiryStatus @default(NEW)
+  read Boolean @default(false)
+  notes EnquiryNote[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,createdAt])
+}
+model EnquiryNote {
+  id String @id @default(cuid())
+  enquiryId String
+  enquiry Enquiry @relation(fields:[enquiryId],references:[id],onDelete:Cascade)
+  authorId String
+  author AdminUser @relation(fields:[authorId],references:[id])
+  body String
+  createdAt DateTime @default(now())
+}
+model SiteSettings {
+  id String @id @default("global")
+  data Json
+  updatedAt DateTime @updatedAt
+}
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String
+  action String
+  entity String
+  entityId String
+  createdAt DateTime @default(now())
+}
+model RateLimit {
+  key String @id
+  count Int @default(1)
+  expiresAt DateTime
+}
