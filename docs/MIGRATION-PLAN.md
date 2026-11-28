@@ -10,3 +10,5 @@ The initial audit found one Next.js application with Prisma queries in server-re
 6. Add independent builds, backend Docker/Railway configuration, health checks, environment templates and deployment instructions. Cloudinary secrets and database credentials belong only to Railway.
 7. Run existing workflows against the split architecture in an isolated database, plus direct backend/proxy security and no-database frontend-build checks. Commit reusable changes after checks pass.
 8. Deploy a new staging environment only when access and cost authorization permit. Verify real URLs, cloud persistence and authentication before seeking production approval. Do not replace an existing service or reset/migrate live data implicitly.
+
+This initial plan is now complete. The owner subsequently approved paid resources and production publication; verified release details are in DEPLOYMENT-STATUS.md.
