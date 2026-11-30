@@ -1,5 +1,7 @@
 # Team directory and custom domain — 30 November 2026
 
+The updated visual design uses three spacious leadership cards, department rosters with icons and reporting guides, separate burgundy/green retail panels, and quick navigation between sections. Hover and section reveals respect reduced-motion preferences. All 22 names remain CMS-managed. Team styling is scoped in `src/components/team.css`.
+
 The public team directory is `/our-team`, linked from the header and footer. It contains all 22 people supplied in the owner's organization chart: three leaders, five operational departments and two retail shops. Reporting levels remain visible on mobile. Initials identify people without inventing portraits. The directory uses the site's ivory, gold and green palette, with burgundy and green shop accents and reduced-motion-aware section reveals.
 
 In Admin → Pages & homepage → Our Team, expand the team section to edit groups, names, roles, reporting levels and ordering. Save draft to review or Publish page to update the public directory. Group types control leadership, department and shop placement. Admin → Business & settings → Footer includes the editable `Developed by Eanur Rahman` credit. No Prisma schema change or destructive migration is required; content remains in the existing PostgreSQL JSON records.
