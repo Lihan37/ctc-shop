@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Leadership",
+    "kind": "leadership",
+    "members": [
+      { "name": "Syed Mahfuzur Rahman", "role": "Proprietor", "level": 0 },
+      { "name": "Syed Wasiur Rahman", "role": "Managing Director", "level": 0 },
+      { "name": "Asadullah", "role": "General Manager", "level": 0 }
+    ]
+  },
+  {
+    "title": "Factory",
+    "kind": "department",
+    "members": [
+      { "name": "Md. Moznu Rahman", "role": "Factory Manager", "level": 0 },
+      { "name": "Shahidul Islam", "role": "Senior Factory In-charge", "level": 1 },
+      { "name": "Md. Lokman Hossain", "role": "Factory In-charge", "level": 2 },
+      { "name": "Saimon", "role": "Factory In-charge", "level": 2 }
+    ]
+  },
+  {
+    "title": "Accounts & VAT",
+    "kind": "department",
+    "members": [
+      { "name": "Rajesh Chowdhury", "role": "Accountant & Banking Representative", "level": 0 },
+      { "name": "Imon Sen", "role": "VAT & Compliance Executive", "level": 0 }
+    ]
+  },
+  {
+    "title": "Administration & Support",
+    "kind": "department",
+    "members": [
+      {
+        "name": "Md. Mahbub Alam Ansari",
+        "role": "Challan & Data Verification Assistant",
+        "level": 0
+      },
+      { "name": "Mohammad Ali", "role": "Administrative Assistant", "level": 0 }
+    ]
+  },
+  {
+    "title": "Sales",
+    "kind": "department",
+    "members": [{ "name": "Mohammad Ariful Islam", "role": "Sales Executive", "level": 0 }]
+  },
+  {
+    "title": "Warehouse & Delivery",
+    "kind": "department",
+    "members": [
+      { "name": "Md. Shahinur Islam", "role": "Warehouse In-charge", "level": 0 },
+      { "name": "Sankar Das", "role": "Senior Warehouse Associate", "level": 1 },
+      { "name": "Ajam Ali", "role": "Warehouse Associate", "level": 2 },
+      { "name": "Bijoy Sarkar", "role": "Warehouse Associate", "level": 2 },
+      { "name": "Mahmudul Hasan Ripul", "role": "Delivery Associate", "level": 1 }
+    ]
+  },
+  {
+    "title": "Central Shoe House",
+    "kind": "shop",
+    "members": [
+      { "name": "Md. Jalal Uddin Sohel", "role": "Showroom In-charge", "level": 0 },
+      { "name": "Shahin Sarkar", "role": "Sales Representative", "level": 1 },
+      { "name": "Muhammad Rakib Hasan", "role": "Sales Representative", "level": 1 }
+    ]
+  },
+  {
+    "title": "Niloy Shoe",
+    "kind": "shop",
+    "members": [
+      { "name": "Md. Abul Hossain", "role": "Showroom In-charge", "level": 0 },
+      { "name": "Aminul Islam", "role": "Sales Representative", "level": 1 }
+    ]
+  }
+]

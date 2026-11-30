@@ -1,5 +1,7 @@
 # CTC production deployment ? 29 November 2026
 
+**30 November update:** The canonical website is now https://centraltradingcorporation.com. The supplied 22-person team directory is live at /our-team, and the editable footer credit reads Developed by Eanur Rahman. Apex/www DNS, HTTPS, redirects and custom-domain admin login are verified. See [team and domain handoff](TEAM-AND-DOMAIN.md). The original Vercel URL redirects to the custom domain.
+
 ## Verified live services
 
 | Item                | Result                                                                                                                        |

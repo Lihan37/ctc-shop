@@ -58,6 +58,7 @@ export function Footer({
           © {new Date().getFullYear()} {s.company}. All rights reserved.
         </span>
         <span>Footwear import & wholesale · Bangladesh</span>
+        {s.developerCredit && <span className="developer-credit">{s.developerCredit}</span>}
       </div>
     </footer>
   );

@@ -1074,6 +1074,118 @@ function SectionEditor({
             </>
           )}
         </div>
+        {s.type === 'team' && (
+          <div className="nested-editor">
+            <h3>Leadership, departments & shops</h3>
+            {(s.teamGroups || []).map((group: Row, i: number) => {
+              const update = (key: string, value: unknown) =>
+                set(
+                  'teamGroups',
+                  s.teamGroups.map((g: Row, j: number) => (j === i ? { ...g, [key]: value } : g)),
+                );
+              return (
+                <div className="nested-item" key={i}>
+                  <Field
+                    label="Group name"
+                    value={group.title}
+                    onChange={(v) => update('title', v)}
+                  />
+                  <Select
+                    label="Group type"
+                    value={group.kind}
+                    options={['leadership', 'department', 'shop'].map((value) => ({
+                      value,
+                      label: value,
+                    }))}
+                    onChange={(v) => update('kind', v)}
+                  />
+                  {group.members.map((member: Row, m: number) => {
+                    const editMember = (key: string, value: unknown) =>
+                      update(
+                        'members',
+                        group.members.map((p: Row, n: number) =>
+                          n === m ? { ...p, [key]: value } : p,
+                        ),
+                      );
+                    return (
+                      <div className="nested-item" key={m}>
+                        <Field
+                          label="Member name"
+                          value={member.name}
+                          onChange={(v) => editMember('name', v)}
+                        />
+                        <Field
+                          label="Role / designation"
+                          value={member.role}
+                          onChange={(v) => editMember('role', v)}
+                        />
+                        <Select
+                          label="Reporting level"
+                          value={String(member.level)}
+                          options={[0, 1, 2].map((value) => ({
+                            value: String(value),
+                            label: [
+                              'Team lead',
+                              'Reports to team lead',
+                              'Reports to senior in-charge',
+                            ][value],
+                          }))}
+                          onChange={(v) => editMember('level', Number(v))}
+                        />
+                        <MoveButtons
+                          index={m}
+                          length={group.members.length}
+                          onMove={(to) => update('members', move(group.members, m, to))}
+                          onDelete={() =>
+                            update(
+                              'members',
+                              group.members.filter((_: unknown, n: number) => n !== m),
+                            )
+                          }
+                        />
+                      </div>
+                    );
+                  })}
+                  <button
+                    className="admin-button"
+                    type="button"
+                    onClick={() =>
+                      update('members', [
+                        ...group.members,
+                        { name: 'New team member', role: '', level: 0 },
+                      ])
+                    }
+                  >
+                    <Plus size={15} /> Add member
+                  </button>
+                  <MoveButtons
+                    index={i}
+                    length={s.teamGroups.length}
+                    onMove={(to) => set('teamGroups', move(s.teamGroups, i, to))}
+                    onDelete={() =>
+                      set(
+                        'teamGroups',
+                        s.teamGroups.filter((_: unknown, j: number) => j !== i),
+                      )
+                    }
+                  />
+                </div>
+              );
+            })}
+            <button
+              className="admin-button"
+              type="button"
+              onClick={() =>
+                set('teamGroups', [
+                  ...(s.teamGroups || []),
+                  { title: 'New department', kind: 'department', members: [] },
+                ])
+              }
+            >
+              <Plus size={15} /> Add group
+            </button>
+          </div>
+        )}
         {['features', 'faq'].includes(s.type) && (
           <div className="nested-editor">
             <h3>{s.type === 'faq' ? 'Questions & answers' : 'Value cards'}</h3>
@@ -1595,6 +1707,11 @@ function SettingsEditor({
           value={v.footerDescription}
           onChange={(x) => set('footerDescription', x)}
           area
+        />
+        <Field
+          label="Developer credit"
+          value={v.developerCredit || ''}
+          onChange={(x) => set('developerCredit', x)}
         />
         <LinkList
           label="Footer links"

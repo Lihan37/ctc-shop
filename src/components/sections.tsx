@@ -7,6 +7,7 @@ import { categories as readCategories, catalogProducts, galleryItems } from '@/l
 import { ProductCard } from './product-card';
 import { HeroImage } from './hero-image';
 import { RevealSection, ParallaxImage, ScrollCue } from './site-motion';
+import { TeamSection } from './team-section';
 const icons = { package: Package, layers: Layers, message: MessageCircle, globe: Globe };
 function SectionHead({ s }: { s: Section }) {
   return (
@@ -41,6 +42,8 @@ export async function Sections({
           .map(async (section) => {
             const x = section;
             switch (x.type) {
+              case 'team':
+                return <TeamSection key={x.id} section={x} />;
               case 'hero':
                 return (
                   <section key={x.id} className={'hero hero-align-' + x.alignment}>

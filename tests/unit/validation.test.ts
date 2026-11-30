@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   normalizePhone,
   whatsappUrl,
@@ -20,6 +21,35 @@ describe('Business phone safety', () => {
   });
 });
 describe('Untrusted content boundaries', () => {
+  it('preserves all supplied team members and reporting levels in CMS content', () => {
+    const teamGroups = JSON.parse(readFileSync('assets/content/team.json', 'utf8'));
+    const content = pageContentSchema.parse({
+      sections: [{ id: 'team', type: 'team', teamGroups }],
+    });
+    const groups = content.sections[0].teamGroups;
+    expect(groups.flatMap((g) => g.members)).toHaveLength(22);
+    expect(groups.filter((g) => g.kind === 'shop')).toHaveLength(2);
+    expect(groups.find((g) => g.title === 'Factory')?.members.map((m) => m.level)).toEqual([
+      0, 1, 2, 2,
+    ]);
+    expect(
+      pageContentSchema.parse({ sections: [{ id: 'old', type: 'richText' }] }).sections[0]
+        .teamGroups,
+    ).toEqual([]);
+    expect(
+      pageContentSchema.safeParse({
+        sections: [
+          {
+            id: 'bad',
+            type: 'team',
+            teamGroups: [
+              { title: 'Factory', members: [{ name: 'Member', role: 'Manager', level: 99 }] },
+            ],
+          },
+        ],
+      }).success,
+    ).toBe(false);
+  });
   it.each([
     'javascript:alert(1)',
     '//evil.test',

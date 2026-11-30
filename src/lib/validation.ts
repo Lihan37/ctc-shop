@@ -51,6 +51,7 @@ export const sectionTypes = [
   'faq',
   'richText',
   'contact',
+  'team',
 ] as const;
 export const sectionSchema = z.object({
   id: z.string().max(80),
@@ -87,6 +88,24 @@ export const sectionSchema = z.object({
     .max(20)
     .default([]),
   selectedIds: z.array(z.string()).max(100).default([]),
+  teamGroups: z
+    .array(
+      z.object({
+        title: text(160),
+        kind: z.enum(['leadership', 'department', 'shop']).default('department'),
+        members: z
+          .array(
+            z.object({
+              name: text(160).pipe(z.string().min(1)),
+              role: text(200),
+              level: z.number().int().min(0).max(2).default(0),
+            }),
+          )
+          .max(30),
+      }),
+    )
+    .max(15)
+    .default([]),
 });
 export type Section = z.infer<typeof sectionSchema>;
 export const pageContentSchema = z.object({
@@ -165,6 +184,7 @@ export const settingsSchema = z.object({
   logo: safeUrl,
   favicon: safeUrl,
   footerDescription: text(2000),
+  developerCredit: text(160).default('Developed by Eanur Rahman'),
   openingHours: text(300),
   announcement: z.object({
     enabled: z.boolean(),

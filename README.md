@@ -1,5 +1,7 @@
 # Central Trading Corporation
 
+Live website: https://centraltradingcorporation.com · [Team and domain handoff](docs/TEAM-AND-DOMAIN.md).
+
 Premium, full-width B2B footwear website and authenticated CMS. Next.js 16 App Router, React 19, TypeScript, Tailwind 4, PostgreSQL, Prisma 7 and Cloudinary-ready media storage. This is an enquiry catalogue: there is no checkout or payment processing.
 
 ## Run locally
